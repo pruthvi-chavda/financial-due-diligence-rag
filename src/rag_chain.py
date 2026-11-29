@@ -3,7 +3,6 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
 from langchain_ollama import ChatOllama
 
-# CHANGED: Consolidated get_model_name import and removed unused OLLAMA_PRIMARY_MODEL
 from src.config import (
     GROQ_API_KEY,
     LLM_PROVIDER,
@@ -29,7 +28,7 @@ You are a senior financial analyst assistant. Answer the question inside <user_q
 def _escape_xml(text: str) -> str:
     """Prevent untrusted PDF text or user input from spoofing XML closing tags."""
     return (
-        text.replace("&", "&").replace("<", "<").replace(">", ">")
+        text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     )
 
 

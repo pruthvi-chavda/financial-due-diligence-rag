@@ -31,7 +31,6 @@ def fetch_documents() -> list[str]:
         return []
 
 
-# --- Sidebar: System Status, PDF Ingestion & Query Filters ---
 with st.sidebar:
     st.header("System & Filings")
 
@@ -83,7 +82,6 @@ with st.sidebar:
         st.rerun()
 
 
-# --- Main Chat Interface ---
 if "messages" not in st.session_state:
     st.session_state.messages = []
 

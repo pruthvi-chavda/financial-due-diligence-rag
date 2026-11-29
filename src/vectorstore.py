@@ -88,7 +88,7 @@ if __name__ == "__main__":
     count = index_documents(docs)
     print(f"Indexed {count} chunks into Qdrant collection '{QDRANT_COLLECTION}'")
 
-    # Quick sanity check query
+
     vs = get_vectorstore()
     results = vs.similarity_search("TCS FY26 net profit excluding exceptional items", k=3)
     print("\n--- Top 3 Hybrid Retrieval Results ---")
